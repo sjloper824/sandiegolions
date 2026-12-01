@@ -4,17 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>San Diego Lions AFC | Australian Football in San Diego</title>
-<meta name="description" content="The San Diego Lions are a USAFL Australian football club, est. 1997. No experience necessary. Training returns in March/April, Tuesdays and Thursdays.">
+<meta name="description" content="The fastest game you’ve never played. The San Diego Lions are a USAFL Australian football club, est. 1997. No experience needed: reach out and come train with us.">
+<meta name="theme-color" content="#0A0807">
 <link rel="icon" type="image/png" href="images/lions-logo.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="San Diego Lions AFC | Australian Football in San Diego">
-<meta property="og:description" content="The San Diego Lions are a USAFL Australian football club, est. 1997. No experience necessary. Training returns in March/April, Tuesdays and Thursdays.">
-<meta property="og:image" content="https://sandiegolions.com/images/hero-team-nationals.jpg">
+<meta property="og:description" content="The fastest game you’ve never played. No experience needed: reach out and come train with us.">
+<meta property="og:image" content="https://sandiegolions.com/images/game-onfield.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Work+Sans:wght@400;500;600;700;800&amp;family=Permanent+Marker&amp;display=swap">
-<link rel="stylesheet" href="css/tokens.css">
 <style>
+:root{
+  --white:#FFFFFF; --cream:#FBF8F5; --charcoal:#17110F; --frame:#FFFFFF;
+  --maroon-50:#F7ECEF; --maroon-100:#EEDBE1; --maroon-600:#7A2A45; --maroon-700:#5F2037; --maroon-900:#3A1423;
+  --yellow-500:#F7BC3C; --yellow-600:#E0A528;
+  --ink:#271B20; --ink-soft:#5B4A51; --line:#E6DCDF;
+  --sp-2:8px; --sp-3:16px; --sp-4:24px; --sp-5:32px; --sp-6:48px; --sp-7:64px; --sp-8:96px;
+  --r-module:24px; --r-card:16px; --r-btn:2px;
+  color-scheme: light;
+}
 *{box-sizing:border-box}
 body{margin:0; background:var(--white); color:var(--ink); font-family:"Work Sans","Segoe UI",system-ui,sans-serif}
 .wrap{max-width:1200px; margin:0 auto; padding-inline:clamp(20px,4vw,40px)}
@@ -23,222 +32,433 @@ h1,h2,h3{font-family:"Anton","Arial Narrow",sans-serif; font-weight:400; text-tr
 p{line-height:1.7; color:var(--ink-soft); margin:0}
 a{color:inherit}
 img{max-width:100%; display:block}
+button{font:inherit}
 
 /* Nav */
 header.site{position:sticky; top:0; z-index:20; background:var(--white); border-bottom:3px solid var(--charcoal)}
-.nav-row{display:flex; align-items:center; justify-content:space-between; gap:var(--sp-4); padding-block:12px}
+.nav-row{display:flex; align-items:center; justify-content:space-between; gap:var(--sp-4); padding-block:16px}
 .brand{display:flex; align-items:center; gap:14px; text-decoration:none; min-width:0}
-.brand img{height:38px; width:auto}
+.brand img{height:42px; width:auto}
 .brand-word{font-family:"Anton",sans-serif; font-size:1.2rem; letter-spacing:0.02em; white-space:nowrap}
 .brand-word .lions{color:var(--maroon-600)}
-nav.links{display:flex; gap:28px; flex-wrap:nowrap}
-nav.links a{font-size:0.8rem; white-space:nowrap; text-transform:uppercase; letter-spacing:0.07em; font-weight:700; text-decoration:none; color:var(--ink); position:relative; padding-bottom:4px}
+nav.links{display:flex; gap:var(--sp-5); flex-wrap:wrap}
+nav.links a{font-size:0.85rem; text-transform:uppercase; letter-spacing:0.07em; font-weight:700; text-decoration:none; color:var(--ink); position:relative; padding-bottom:4px}
 nav.links a::after{content:""; position:absolute; left:0; right:100%; bottom:0; height:3px; background:var(--yellow-500); transition:right .18s ease}
 nav.links a:hover::after, nav.links a:focus-visible::after{right:0}
-nav.links a:focus-visible{outline:2px solid var(--maroon-600); outline-offset:3px}
 .nav-actions{display:flex; align-items:center; gap:12px}
-.menu-btn{display:none; width:44px; height:44px; align-items:center; justify-content:center; padding:0; background:transparent; color:var(--ink); border:2px solid var(--charcoal); border-radius:var(--r-btn); cursor:pointer}
+.menu-btn{display:none; width:44px; height:44px; align-items:center; justify-content:center; padding:0; background:transparent; color:inherit; border:2px solid currentColor; border-radius:var(--r-btn); cursor:pointer}
 .menu-btn svg{width:22px; height:22px}
-.menu-btn:focus-visible{outline:2px solid var(--maroon-600); outline-offset:2px}
 .mobile-menu{display:none}
 
-/* Buttons — squared */
-.btn{display:inline-block; text-decoration:none; font-weight:800; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.05em; padding:15px 28px; border-radius:var(--r-btn); border:2px solid transparent; white-space:nowrap}
-.btn-sm{padding:13px 20px; font-size:0.8rem}
+/* Buttons: squared */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; text-decoration:none; font-weight:800; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.05em; padding:15px 28px; min-height:48px; border-radius:var(--r-btn); border:2px solid transparent; white-space:nowrap; cursor:pointer}
+.btn-sm{padding:12px 20px; min-height:44px; font-size:0.8rem}
 .btn-maroon{background:var(--maroon-600); color:#FFFFFF}
 .btn-maroon:hover{background:var(--maroon-700)}
 .btn-primary{background:var(--yellow-500); color:var(--charcoal)}
 .btn-primary:hover{background:var(--yellow-600)}
-.btn-ghost{border-color:var(--maroon-600); color:var(--maroon-600)}
+.btn-ghost{background:transparent; border-color:var(--maroon-600); color:var(--maroon-600)}
 .btn-ghost:hover{background:var(--maroon-50)}
 .btn-ghost.on-dark{border-color:rgba(255,255,255,0.7); color:#FFFFFF}
 .btn-ghost.on-dark:hover{background:rgba(255,255,255,0.12)}
-.btn:focus-visible{outline:2px solid var(--yellow-500); outline-offset:2px}
-.section-cta{margin-top:var(--sp-5)}
+.btn:focus-visible, a:focus-visible, button:focus-visible{outline:3px solid var(--yellow-500); outline-offset:2px}
 .link-cta{display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:800; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--maroon-600); border-bottom:3px solid var(--yellow-500); padding-bottom:3px}
 .link-cta:hover{color:var(--maroon-700)}
+.link-cta.on-dark{color:#FFFFFF}
+.cta-row{display:flex; gap:var(--sp-3); flex-wrap:wrap; align-items:center}
+.cta-row.spaced{margin-top:var(--sp-6)}
 
-/* Shared type */
-.eyebrow{font-size:0.8rem; text-transform:uppercase; letter-spacing:0.16em; font-weight:800; color:var(--maroon-600); margin-bottom:var(--sp-3)}
+/* Type */
+.eyebrow{font-size:0.8rem; text-transform:uppercase; letter-spacing:0.16em; font-weight:800; color:var(--maroon-600); margin:0 0 var(--sp-3)}
 .eyebrow-light{color:var(--yellow-500)}
-.rule{width:64px; height:5px; background:var(--yellow-500); margin-block:20px}
-
-/* Rounded modules (inset panels) */
+.rule{width:64px; height:5px; background:var(--yellow-500); margin-block:var(--sp-4)}
+.band{padding-block:clamp(72px,9vw,120px)}
+.band-head{max-width:680px; margin-bottom:var(--sp-6)}
+.band-head h2{font-size:clamp(2.2rem,4.4vw,3.2rem)}
+.band-head p.lead{font-size:1.1rem; font-weight:500; margin-top:var(--sp-3)}
+.confirm{display:inline-block; font-size:0.7rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--maroon-600); background:var(--maroon-50); border:1px dashed var(--maroon-600); padding:1px 6px; border-radius:var(--r-btn); vertical-align:middle; white-space:nowrap}
+.on-dark .confirm{color:#FFFFFF; background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.6)}
 .module{border-radius:var(--r-module); margin-inline:clamp(12px,3vw,32px)}
-.module .wrap{max-width:1160px}
-
-/* Photos — framed */
-.media{margin:0}
-.media img{width:100%; object-fit:cover; border-radius:var(--r-card)}
-.framed .media{background:var(--frame); padding:12px; border-radius:calc(var(--r-card) + 6px); box-shadow:0 14px 28px -12px rgba(23,17,15,0.35); transform:rotate(-1.2deg)}
-.framed .media img{border-radius:12px}
-.framed .media.tilt-r{transform:rotate(1.4deg)}
-
-/* Hero */
-.hero{padding-block:clamp(40px,5vw,72px) clamp(40px,5vw,64px)}
-.hero-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(440px,100%),1fr)); gap:clamp(32px,5vw,64px); align-items:center}
-.hero h1{font-size:clamp(2.4rem,4.2vw,3.6rem)}
-.hero h1 .accent{color:var(--maroon-600)}
-.hero p.lead{font-size:1.05rem; font-weight:500; max-width:46ch; margin-bottom:var(--sp-4)}
-.cta-row{display:flex; gap:var(--sp-3); flex-wrap:wrap}
-.hero .media img{aspect-ratio:4/3}
-
-/* Stats */
-.stats{background:var(--maroon-600); color:#FFFFFF}
-.stats .wrap{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(200px,100%),1fr)); gap:var(--sp-4); padding-block:var(--sp-5)}
-.stat{border-left:1px solid rgba(255,255,255,0.25); padding-left:var(--sp-4)}
-.stat:first-child{border-left:none; padding-left:0}
-.stat b{display:block; font-family:"Anton",sans-serif; font-size:clamp(1.7rem,2.8vw,2.3rem); font-weight:400; line-height:1.05}
-.stat span{display:block; margin-top:8px; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--maroon-100)}
-
-/* Bands */
-section.band{padding-block:clamp(56px,6vw,88px)}
-.band-head{max-width:640px; margin-bottom:var(--sp-5)}
-.band-head .eyebrow{margin-bottom:var(--sp-2)}
-.band-head h2{font-size:clamp(1.8rem,3vw,2.5rem)}
-.module-pad{padding-block:clamp(40px,5vw,72px)}
-
-/* What is footy */
-.explain-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(260px,100%),1fr)); gap:var(--sp-4)}
-.explain-card{position:relative}
-.explain-card h3{font-size:1.3rem; margin-bottom:12px}
-.explain-card p{font-size:0.98rem}
-.cards-outline .explain-card{background:var(--white); border:2px solid var(--charcoal); border-radius:var(--r-card); padding:var(--sp-5)}
-.cards-charcoal .explain-card{background:var(--charcoal); border-radius:var(--r-card); padding:var(--sp-4) 28px 28px}
-.cards-charcoal .explain-card h3{color:#FFFFFF}
-.cards-charcoal .explain-card p{color:rgba(255,255,255,0.78)}
-.cards-rule .explain-card{border-top:5px solid var(--maroon-600); padding-top:var(--sp-4)}
-.cards-outline .explain-card::before, .cards-charcoal .explain-card::before{content:""; display:block; width:40px; height:5px; background:var(--yellow-500); margin-bottom:var(--sp-3)}
-
-/* Social */
-.social-band{background:var(--maroon-700); color:#FFFFFF}
-.split{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(380px,100%),1fr)); gap:clamp(32px,5vw,56px); align-items:center}
-.on-dark h2{color:#FFFFFF; font-size:clamp(1.8rem,3vw,2.5rem)}
+.module-pad{padding-block:clamp(56px,7vw,96px)}
+.on-dark h2, .on-dark h3{color:#FFFFFF}
 .on-dark p{color:var(--maroon-100)}
-.on-dark p + p{margin-top:var(--sp-3)}
+.on-dark .form-card h3{color:var(--ink)}
+.on-dark .form-card p{color:var(--ink-soft)}
+.on-dark .thanks h3{color:var(--maroon-600)}
+.form-card a{color:var(--maroon-600)}
+
+/* Framed photos */
+.media{margin:0}
+.media img{width:100%; object-fit:cover; border-radius:12px}
+.framed{background:var(--frame); padding:12px; border-radius:22px; box-shadow:0 14px 28px -12px rgba(23,17,15,0.35)}
+.tilt-l{transform:rotate(-1.2deg)}
+.tilt-r{transform:rotate(1.4deg)}
+
+/* Reel: stand-in for a looping video */
+.reel{position:relative; overflow:hidden; background:var(--charcoal)}
+.reel img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; animation:reel 15s infinite}
+.reel img:nth-child(1){animation-delay:0s}
+.reel img:nth-child(2){animation-delay:5s}
+.reel img:nth-child(3){animation-delay:10s}
+@keyframes reel{0%{opacity:0; transform:scale(1.04)} 6%{opacity:1} 33%{opacity:1} 40%{opacity:0; transform:scale(1.14)} 100%{opacity:0}}
+.is-paused .reel img{animation-play-state:paused}
+@media (prefers-reduced-motion: reduce){ .reel img{animation:none} .reel img:nth-child(1){opacity:1} }
+.reel-tag{position:absolute; left:14px; top:14px; z-index:2; font-size:0.68rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:#FFFFFF; background:rgba(23,17,15,0.72); padding:5px 9px; border-radius:var(--r-btn)}
+.ctrl-row{display:flex; gap:10px; flex-wrap:wrap}
+.ctrl{display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:10px 16px; border-radius:var(--r-btn); border:2px solid currentColor; background:transparent; color:inherit; font-size:0.78rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; cursor:pointer}
+.ctrl svg{width:18px; height:18px}
+.ctrl.solid{background:var(--charcoal); color:#FFFFFF; border-color:var(--charcoal)}
+
+/* Footy player */
+.footy-grid{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:clamp(24px,4vw,48px); align-items:start}
+.player{border-radius:var(--r-card); overflow:hidden; background:var(--charcoal); color:#FFFFFF}
+.screen{aspect-ratio:16/9; position:relative; display:flex; flex-direction:column; justify-content:flex-end; padding:var(--sp-4); background:radial-gradient(circle at 70% 30%, #3A1423 0%, #17110F 70%)}
+.screen .big{font-family:"Anton",sans-serif; text-transform:uppercase; font-size:clamp(2.2rem,4vw,3.4rem); line-height:1; color:#FFFFFF}
+.screen .src{position:absolute; top:var(--sp-4); left:var(--sp-4); right:var(--sp-4); display:flex; justify-content:space-between; gap:12px; font-size:0.72rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.7)}
+.screen .play{width:64px; height:64px; border-radius:999px; background:var(--yellow-500); display:flex; align-items:center; justify-content:center; position:absolute; left:50%; top:46%; transform:translate(-50%,-50%)}
+.screen .play svg{width:24px; height:24px}
+.player-bar{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding:12px var(--sp-4); border-top:1px solid rgba(255,255,255,0.14)}
+.player-bar .seg{font-size:0.8rem; font-weight:700; color:rgba(255,255,255,0.8)}
+.rules{display:flex; flex-direction:column; gap:10px}
+.rule-btn{display:grid; grid-template-columns:40px minmax(0,1fr); gap:14px; align-items:start; text-align:left; width:100%; padding:16px 18px; border-radius:var(--r-card); border:2px solid var(--line); background:var(--white); color:var(--ink); cursor:pointer}
+.rule-btn .n{font-family:"Anton",sans-serif; font-size:1.6rem; line-height:1; color:var(--maroon-600)}
+.rule-btn b{display:block; font-family:"Anton",sans-serif; font-weight:400; text-transform:uppercase; font-size:1.3rem; line-height:1.1}
+.rule-btn span.t{display:block; font-size:0.94rem; line-height:1.55; color:var(--ink-soft); margin-top:4px}
+.rule-btn.on{border-color:var(--charcoal); background:var(--charcoal); color:#FFFFFF}
+.rule-btn.on .n{color:var(--yellow-500)}
+.rule-btn.on span.t{color:rgba(255,255,255,0.82)}
+
+/* Levels */
+.levels{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--sp-4); counter-reset:lv}
+.level{display:flex; flex-direction:column; gap:var(--sp-3)}
+.level .lv-n{font-family:"Anton",sans-serif; font-size:0.95rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--maroon-600)}
+.level h3{font-size:1.7rem}
+.level p{font-size:0.96rem; line-height:1.6}
+.level .media img{aspect-ratio:4/5}
+
+/* Socials strip */
+.socials{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(32px,5vw,64px); align-items:center}
 .badge{display:inline-block; background:var(--yellow-500); color:var(--charcoal); font-size:1.05rem; padding:6px 16px 8px; transform:rotate(-2deg); margin-bottom:var(--sp-4)}
-.social-band .media img{aspect-ratio:4/3}
+.tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:var(--sp-4)}
+.tags span{font-size:0.78rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; padding:8px 12px; border:2px solid rgba(255,255,255,0.5); border-radius:var(--r-btn); color:#FFFFFF}
+.socials .media img{aspect-ratio:4/3}
 
-/* Training & Games */
-.pitch-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(420px,100%),1fr)); gap:var(--sp-4)}
-.schedule-card{background:var(--charcoal); color:#FFFFFF; border-radius:var(--r-module); padding:var(--sp-4) clamp(24px,3vw,36px)}
-.card-label{display:block; font-size:0.74rem; font-weight:800; text-transform:uppercase; letter-spacing:0.14em; margin:0 0 var(--sp-3)}
-.schedule-card .card-label{color:var(--yellow-500)}
-.schedule-items{display:flex; flex-wrap:wrap; gap:var(--sp-4)}
-.schedule-item{flex:1 1 150px}
-.schedule-item b{display:block; font-size:0.74rem; font-weight:800; text-transform:uppercase; letter-spacing:0.1em; color:var(--yellow-500); margin-bottom:var(--sp-2)}
-.schedule-item span{font-family:"Anton",sans-serif; font-size:1.2rem; text-transform:uppercase; letter-spacing:0.02em}
-.game-card{background:var(--white); border:2px solid var(--charcoal); border-radius:var(--r-module); padding:var(--sp-4) clamp(24px,3vw,36px)}
-.game-card .card-label{color:var(--maroon-600)}
-.game-card .schedule-item b{color:var(--maroon-600)}
-.matchup{font-size:clamp(1.5rem,2.4vw,1.9rem); margin-bottom:var(--sp-3)}
-.matchup .vs{color:var(--maroon-600)}
-.game-card p{max-width:42ch}
-.schedule-card .matchup{color:#FFFFFF}
-.schedule-card p{color:rgba(255,255,255,0.78); max-width:42ch}
-.pitch-split{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:clamp(32px,5vw,64px); align-items:center}
-.pitch-stack{display:grid; gap:var(--sp-4)}
-.pitch-stack .schedule-item{flex:1 1 140px}
-@media (max-width:900px){ .pitch-split{grid-template-columns:1fr} }
+/* Season */
+.season-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:var(--sp-4); align-items:stretch}
+.now-card{background:var(--charcoal); color:#FFFFFF; border-radius:var(--r-module); padding:clamp(28px,4vw,44px); display:flex; flex-direction:column; gap:var(--sp-4)}
+.now-card .card-label{font-size:0.78rem; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:var(--yellow-500); display:flex; align-items:center; gap:10px}
+.now-card .card-label i{width:10px; height:10px; border-radius:999px; background:var(--yellow-500); display:inline-block}
+.now-card h3{font-size:clamp(2rem,3.6vw,2.8rem); color:#FFFFFF}
+.now-card p{color:rgba(255,255,255,0.8); max-width:52ch}
+.facts{display:flex; flex-wrap:wrap; gap:var(--sp-4)}
+.facts div{flex:1 1 160px}
+.facts b{display:block; font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.1em; color:var(--yellow-500); margin-bottom:6px}
+.facts span{font-family:"Anton",sans-serif; font-size:1.3rem; text-transform:uppercase; letter-spacing:0.02em}
+.bring{border:2px solid var(--charcoal); border-radius:var(--r-module); padding:clamp(24px,3vw,36px); display:flex; flex-direction:column; gap:var(--sp-4)}
+.bring h3{font-size:1.6rem}
+.bring-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--sp-3)}
+.bring-item{display:flex; gap:12px; align-items:flex-start}
+.bring-item svg{flex:0 0 32px; width:32px; height:32px; stroke:var(--maroon-600); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.bring-item b{display:block; font-size:1rem}
+.bring-item span{display:block; font-size:0.88rem; color:var(--ink-soft); line-height:1.45}
+.track{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:var(--sp-4)}
+.stage{border-radius:var(--r-card); padding:16px 18px; border:2px solid var(--line); display:flex; flex-direction:column; gap:4px; min-width:0}
+.stage .st{font-size:0.68rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-soft)}
+.stage b{font-family:"Anton",sans-serif; font-weight:400; text-transform:uppercase; font-size:1.25rem; line-height:1.1}
+.stage span.m{font-size:0.85rem; color:var(--ink-soft)}
+.stage.past{opacity:0.55}
+.stage.past b{text-decoration:line-through; text-decoration-thickness:2px}
+.stage.now{border-color:var(--yellow-500); background:var(--yellow-500); color:var(--charcoal)}
+.stage.now .st, .stage.now span.m{color:var(--charcoal)}
+.stage.next{border-color:var(--charcoal)}
 
-/* What is footy — intro + photo */
-.footy-top{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(420px,100%),1fr)); gap:clamp(32px,5vw,56px); align-items:center; margin-bottom:var(--sp-5)}
-.footy-top .band-head{margin-bottom:0}
+/* Join */
+.join-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(32px,5vw,64px); align-items:start}
+.steps{display:flex; flex-direction:column; gap:var(--sp-4); margin-top:var(--sp-5)}
+.step{display:grid; grid-template-columns:48px minmax(0,1fr); gap:16px; align-items:start}
+.step .n{width:48px; height:48px; border-radius:var(--r-btn); background:var(--yellow-500); color:var(--charcoal); font-family:"Anton",sans-serif; font-size:1.4rem; display:flex; align-items:center; justify-content:center}
+.step b{display:block; color:#FFFFFF; font-size:1.05rem; margin-bottom:2px}
+.form-card{background:var(--white); color:var(--ink); border-radius:var(--r-module); padding:clamp(24px,3vw,36px); display:flex; flex-direction:column; gap:16px}
+.form-card h3{font-size:1.7rem}
+.field{display:flex; flex-direction:column; gap:6px; font-size:0.85rem; font-weight:700}
+.field input, .field select{height:48px; border-radius:var(--r-btn); border:2px solid #8C7F85; padding:0 12px; font:inherit; font-weight:400; background:#FFFFFF; color:var(--ink)}
+.field input:focus, .field select:focus{outline:3px solid var(--yellow-500); outline-offset:1px; border-color:var(--charcoal)}
+.form-note{font-size:0.82rem; color:var(--ink-soft)}
+.thanks{display:flex; flex-direction:column; gap:12px}
+.thanks h3{color:var(--maroon-600)}
 
-/* Photo placeholder (swap for a real club photo) */
-.ph-img{aspect-ratio:4/3; border-radius:var(--r-card); background:var(--maroon-50); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:16px; text-align:center; color:var(--maroon-600); font-size:0.74rem; font-weight:800; text-transform:uppercase; letter-spacing:0.14em}
-.ph-img svg{width:36px; height:36px}
-.framed .media .ph-img{border-radius:12px}
-.footy-top .media img, .pitch-split .media img{aspect-ratio:4/3}
-
-/* 30 years — board & life members */
-.band.legacy{padding-top:clamp(24px,3vw,40px)}
-.legacy .crest{height:88px; width:auto; margin-bottom:var(--sp-3)}
-.legacy h2{font-size:clamp(1.8rem,3vw,2.5rem)}
-.legacy-cards{display:grid; gap:var(--sp-4)}
-.legacy-card{display:block; text-decoration:none; background:var(--white); border:2px solid var(--charcoal); border-radius:var(--r-card); padding:var(--sp-4) 28px; transition:transform .15s ease, border-color .15s ease}
-.legacy-card:hover{transform:translateY(-2px); border-color:var(--maroon-600)}
-.legacy-card:focus-visible{outline:3px solid var(--yellow-500); outline-offset:3px}
-.legacy-card .card-label{color:var(--maroon-600); margin-bottom:var(--sp-2)}
-.legacy-card h3{font-size:1.5rem; margin-bottom:10px}
-.legacy-card p{margin-bottom:var(--sp-3)}
-
-/* Community */
-.community{background:var(--maroon-600); color:#FFFFFF}
-.community .marker{display:block; font-size:1.6rem; color:var(--yellow-500); margin-bottom:var(--sp-3); transform:rotate(-1.5deg)}
-.community .media{max-width:440px}
-.community .media img{aspect-ratio:1/1}
-
-/* Sponsors strip */
-.band.sponsor-strip{padding-bottom:0}
-.sponsor-strip .band-head{max-width:none; text-align:center}
-.sponsor-strip .rule{margin-inline:auto}
-.logo-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(140px,100%),1fr)); gap:var(--sp-3)}
-.logo-tile{aspect-ratio:2/1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:var(--sp-3); background:var(--white); border:2px solid var(--line); border-radius:var(--r-card); text-align:center}
-.logo-tile .ph{font-size:0.66rem; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink-soft)}
-.logo-tile .nm{font-family:"Anton",sans-serif; text-transform:uppercase; font-size:1.05rem; line-height:1.1; color:var(--ink)}
-.center-cta{display:flex; justify-content:center; margin-top:var(--sp-5)}
+/* Club */
+.club-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(32px,5vw,64px)}
+.club-col h3{font-size:1.6rem; margin-bottom:var(--sp-4)}
+.faces{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; margin-bottom:var(--sp-4)}
+.face{display:flex; flex-direction:column; align-items:center; gap:6px; font-size:0.85rem; font-weight:700; text-align:center}
+.face span{width:60px; height:60px; border-radius:999px; background:var(--maroon-600); color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-family:"Anton",sans-serif; font-size:1.4rem}
+.logo-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-bottom:var(--sp-4)}
+.logo-tile{aspect-ratio:3/2; display:flex; align-items:center; justify-content:center; padding:10px; border:2px solid var(--line); border-radius:var(--r-card); text-align:center; font-family:"Anton",sans-serif; text-transform:uppercase; font-size:0.95rem; line-height:1.1}
+.proof{display:flex; flex-wrap:wrap; gap:var(--sp-4) var(--sp-5); align-items:center; justify-content:space-between; border-top:3px solid var(--charcoal); margin-top:var(--sp-6); padding-top:var(--sp-4)}
+.proof .facts-line{font-family:"Anton",sans-serif; text-transform:uppercase; font-size:1.3rem; letter-spacing:0.02em}
+.proof .facts-line em{font-style:normal; color:var(--maroon-600)}
 
 /* Footer */
-footer.site{background:var(--charcoal); color:rgba(255,255,255,0.75); margin-top:clamp(48px,6vw,80px)}
+footer.site{background:var(--charcoal); color:rgba(255,255,255,0.75)}
 footer.site .wrap{padding-block:var(--sp-7); display:flex; flex-wrap:wrap; gap:var(--sp-5); justify-content:space-between; align-items:center}
 .foot-brand{display:flex; align-items:center; gap:12px}
 .foot-brand img{height:32px; filter:brightness(0) invert(1)}
 .foot-brand .brand-word{color:#FFFFFF}
 .foot-links{display:flex; gap:var(--sp-4); flex-wrap:wrap}
-.foot-links a{font-size:0.82rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; text-decoration:none; color:rgba(255,255,255,0.75); overflow-wrap:anywhere}
+.foot-links a{font-size:0.82rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; text-decoration:none; color:rgba(255,255,255,0.75)}
 .foot-links a:hover{color:var(--yellow-500)}
-.foot-meta{font-size:0.78rem; color:rgba(255,255,255,0.55); width:100%; padding-top:var(--sp-4); border-top:1px solid rgba(255,255,255,0.14); margin-top:var(--sp-2)}
+.foot-meta{font-size:0.78rem; color:rgba(255,255,255,0.55); width:100%; padding-top:var(--sp-4); border-top:1px solid rgba(255,255,255,0.14); margin:0}
 
-/* ---------- Tablet: collapse nav into a menu ---------- */
+/* Responsive */
 @media (max-width:1100px){
   nav.links{display:none}
   .menu-btn{display:inline-flex}
   .mobile-menu{display:flex; flex-direction:column; padding:0 clamp(20px,4vw,40px) var(--sp-4); border-top:1px solid var(--line); background:var(--white)}
   .mobile-menu a.menu-link{display:block; padding:14px 0; font-size:1rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line)}
-  .mobile-menu a.menu-link:focus-visible{outline:2px solid var(--maroon-600); outline-offset:2px}
-  .mobile-menu .btn{margin-top:var(--sp-4); text-align:center}
+  .mobile-menu .btn{margin-top:var(--sp-4)}
+  .levels{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-
-/* ---------- Phone ---------- */
+@media (max-width:900px){
+  .footy-grid, .season-grid, .join-grid, .club-grid, .socials{grid-template-columns:1fr}
+  .track{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media (max-width:640px){
-  .nav-row{padding-block:12px; gap:var(--sp-3)}
-  .brand{gap:10px}
-  .brand img{height:36px}
-  .brand-word{font-size:1.05rem}
   .module{--r-module:16px; margin-inline:12px}
-  section.band{padding-block:64px}
-  .band.legacy{padding-top:8px}
-  .module-pad{padding-block:48px}
-  .band-head{margin-bottom:var(--sp-5)}
-  .hero{padding-block:40px 48px}
-  .hero h1{font-size:clamp(2.4rem,11vw,2.9rem)}
-  .hero p.lead{font-size:1.05rem}
-  .cta-row .btn, .btn.section-cta{width:100%; text-align:center}
-  .stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:var(--sp-5); padding-block:var(--sp-5)}
-  .stat, .stat:first-child{border-left:none; padding-left:0}
-  .cards-outline .explain-card, .cards-charcoal .explain-card, .schedule-card, .game-card, .legacy-card{padding:var(--sp-4)}
-  .legacy .crest{height:96px}
-  .legacy-card h3{font-size:1.6rem}
-  .framed .media, .framed .media.tilt-r{transform:none}
+  .band{padding-block:64px}
+  .levels{grid-template-columns:1fr}
+  .tilt-l, .tilt-r{transform:none}
+  .cta-row .btn{width:100%}
+  .bring-list{grid-template-columns:1fr}
+  .faces{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .foot-links{flex-direction:column; gap:0; width:100%}
   .foot-links a{padding-block:12px; border-bottom:1px solid rgba(255,255,255,0.12)}
 }
-@media (max-width:520px){
-  .nav-actions .btn{display:none}
+@media (max-width:520px){ .nav-actions .btn{display:none} }
+
+
+/* Shared v2 pieces */
+.icons-ctrl{display:flex; gap:6px}
+.icon-btn{width:48px; height:48px; display:inline-flex; align-items:center; justify-content:center; padding:0; background:transparent; border:0; color:#FFFFFF; cursor:pointer; border-radius:999px; filter:drop-shadow(0 1px 3px rgba(0,0,0,0.6))}
+.icon-btn svg{width:24px; height:24px}
+.icon-btn:hover{background:rgba(255,255,255,0.14)}
+.reel{position:absolute; inset:0}
+.hero-v{position:relative; min-height:880px; overflow:hidden; background:#0A0807; color:#FFFFFF}
+.hero-v .fade-tl{position:absolute; inset:0; background:
+  radial-gradient(120% 95% at 0% 0%, rgba(10,8,7,0.97) 0%, rgba(10,8,7,0.9) 22%, rgba(10,8,7,0.62) 40%, rgba(10,8,7,0.25) 58%, rgba(10,8,7,0) 74%)}
+.hero-v .inner{position:relative; z-index:2; padding-top:150px}
+.hero-v .eyebrow{color:var(--yellow-500)}
+.hero-v h1{font-size:clamp(2.4rem,4.4vw,3.9rem); line-height:0.98; color:#FFFFFF; max-width:13ch}
+.hero-v h1 .accent{color:var(--yellow-500)}
+.hero-v p.lead{font-size:1.08rem; font-weight:500; color:rgba(255,255,255,0.86); max-width:38ch; margin:var(--sp-4) 0 var(--sp-5)}
+.hero-v .icons-ctrl{position:absolute; right:clamp(16px,3vw,32px); bottom:clamp(16px,3vw,28px); z-index:3}
+.pills{display:flex; flex-wrap:wrap; gap:8px}
+.pill{display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:8px 16px; border-radius:999px; border:2px solid currentColor; background:transparent; color:inherit; font-size:0.8rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; cursor:pointer; opacity:0.75}
+.pill .pn{font-family:"Anton",sans-serif; font-weight:400; letter-spacing:0.04em}
+.pill.on{opacity:1; background:var(--yellow-500); border-color:var(--yellow-500); color:var(--charcoal)}
+.reel-media{position:relative; aspect-ratio:9/16; overflow:hidden; background:var(--charcoal)}
+.reel-media img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.reel-play{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:56px; height:56px; border-radius:999px; background:rgba(255,255,255,0.9); color:var(--charcoal); display:flex; align-items:center; justify-content:center}
+.reel-play svg{width:22px; height:22px; margin-left:3px}
+.reel-tag{position:absolute; top:12px; left:12px; font-size:0.66rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:#FFFFFF; background:rgba(10,8,7,0.6); padding:4px 8px; border-radius:var(--r-btn)}
+.lv-n{font-family:"Anton",sans-serif; font-size:1rem; letter-spacing:0.08em; color:var(--yellow-500)}
+.phases{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); position:relative}
+.phases::before{content:""; position:absolute; left:0; right:0; top:9px; height:2px; background:currentColor; opacity:0.25}
+.ph{position:relative; display:flex; flex-direction:column; gap:4px; padding-top:30px; padding-right:12px}
+.ph .dot{position:absolute; top:2px; left:0; width:16px; height:16px; border-radius:999px; background:var(--bgc,#FFFFFF); border:2px solid currentColor; opacity:0.5}
+.ph-name{font-family:"Anton",sans-serif; text-transform:uppercase; font-size:1.25rem; line-height:1.1}
+.ph-m{font-size:0.82rem; opacity:0.7}
+.ph-here{font-size:0.7rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--yellow-500); min-height:1em}
+.ph.past{opacity:0.4}
+.ph.now .dot{opacity:1; background:var(--yellow-500); border-color:var(--yellow-500); width:20px; height:20px; top:0; box-shadow:0 0 0 6px rgba(247,188,60,0.25)}
+.facts{display:flex; flex-wrap:wrap; gap:var(--sp-5)}
+.facts b{display:block; font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.1em; color:var(--yellow-500); margin-bottom:6px}
+.facts span{font-family:"Anton",sans-serif; font-size:1.35rem; text-transform:uppercase; letter-spacing:0.02em}
+.state{display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:clamp(24px,4vw,56px); align-items:start; margin-top:var(--sp-6)}
+.state-main{display:flex; flex-direction:column; gap:var(--sp-4)}
+.state-label{font-size:0.78rem; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:var(--yellow-500)}
+.state-main h3{font-size:clamp(2.2rem,4vw,3.2rem)}
+.bring-title{font-size:0.78rem; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; margin:0 0 var(--sp-3)}
+.b-list{display:grid; gap:14px}
+.b-item{display:flex; gap:12px; align-items:center; font-size:0.92rem}
+.b-item svg{flex:0 0 30px; width:30px; height:30px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; opacity:0.9}
+.b-item b{display:block; font-size:0.98rem}
+.join-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(32px,5vw,64px); align-items:center}
+.join-h{font-size:clamp(3rem,7vw,5.6rem) !important}
+.sp-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:var(--sp-4); margin-bottom:var(--sp-5)}
+.sp-head h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+.logo-row{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px}
+.logo-tile{aspect-ratio:3/2; display:flex; align-items:center; justify-content:center; padding:10px; border:2px solid var(--line); border-radius:var(--r-card); text-align:center; font-family:"Anton",sans-serif; text-transform:uppercase; font-size:0.95rem; line-height:1.1}
+@media (max-width:1100px){ .logo-row{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:900px){ .state, .join-grid{grid-template-columns:1fr} .phases{grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:24px} .phases::before{display:none} }
+@media (max-width:640px){ .hero-v{min-height:760px} .hero-v .inner{padding-top:120px} .logo-row{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+
+body{background:#0A0807; color:#FFFFFF}
+.page{position:relative; background:#0A0807; color:#FFFFFF; --bgc:#0A0807}
+.page p{color:rgba(255,255,255,0.78)}
+.page .eyebrow{color:var(--yellow-500)}
+.page .link-cta{color:#FFFFFF}
+header.site.over{position:absolute; left:0; right:0; top:0; z-index:20; background:transparent; border-bottom:none; color:#FFFFFF}
+header.site.over nav.links a{color:#FFFFFF}
+header.site.over .brand-word .lions{color:var(--yellow-500)}
+header.site.over .brand img{filter:brightness(0) invert(1)}
+.d-band{padding-block:clamp(72px,9vw,120px)}
+.d-head{max-width:720px; margin-bottom:var(--sp-5)}
+.d-head h2{font-size:clamp(2.2rem,4.4vw,3.4rem); color:#FFFFFF}
+.d-head p.lead{font-size:1.1rem; margin-top:var(--sp-3)}
+/* footy: edge-to-edge video */
+.big-player{position:relative; height:clamp(420px,52vw,760px); overflow:hidden; background:#000}
+.big-player > img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.92}
+.big-player .shade{position:absolute; inset:0; background:linear-gradient(0deg, rgba(10,8,7,0.92) 0%, rgba(10,8,7,0.35) 35%, rgba(10,8,7,0) 60%)}
+.big-player .cap{position:absolute; left:0; right:0; bottom:0; z-index:2; padding-bottom:clamp(24px,3vw,40px)}
+.big-player .cap h3{font-size:clamp(2.6rem,6vw,5rem); color:#FFFFFF}
+.big-player .cap p{font-size:1.1rem; color:rgba(255,255,255,0.88); margin-top:8px}
+.big-player .icon-btn{position:absolute; top:20px; right:20px; z-index:3}
+.big-player .yt{position:absolute; top:24px; left:24px; z-index:3; font-size:0.66rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.7)}
+.under{display:flex; flex-wrap:wrap; gap:var(--sp-4); justify-content:space-between; align-items:center; margin-top:var(--sp-4)}
+/* reels */
+.reels{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px}
+.reel-card{position:relative; border-radius:20px; overflow:hidden}
+.reel-card .reel-txt{position:absolute; left:0; right:0; bottom:0; padding:20px; background:linear-gradient(0deg, rgba(10,8,7,0.95) 0%, rgba(10,8,7,0.7) 55%, rgba(10,8,7,0) 100%); display:flex; flex-direction:column; gap:6px}
+.reel-card h3{font-size:1.7rem; color:#FFFFFF}
+.reel-card p{font-size:0.9rem; line-height:1.5; color:rgba(255,255,255,0.85)}
+.reel-card .reel-play{top:40%}
+/* socials collage */
+.social-x{position:relative; overflow:hidden; background:var(--maroon-700); min-height:640px; display:flex; align-items:center}
+.social-x .collage{position:absolute; top:0; bottom:0; right:0; width:66%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); gap:6px}
+.social-x .collage img{width:100%; height:100%; object-fit:cover}
+.social-x .collage .c1{grid-row:span 2}
+.social-x .fade{position:absolute; inset:0; background:linear-gradient(90deg, #5F2037 0%, #5F2037 34%, rgba(95,32,55,0.94) 40%, rgba(95,32,55,0.78) 46%, rgba(95,32,55,0.5) 54%, rgba(95,32,55,0.22) 63%, rgba(95,32,55,0.06) 72%, rgba(95,32,55,0) 80%)}
+.social-x .wrap{position:relative; z-index:1; width:100%}
+.social-x .copy{max-width:470px}
+.social-x h2{font-size:clamp(2.2rem,4.4vw,3.4rem); color:#FFFFFF}
+.social-x p{color:var(--maroon-100) !important}
+.badge{display:inline-block; background:var(--yellow-500); color:var(--charcoal); font-size:1.05rem; padding:6px 16px 8px; transform:rotate(-2deg); margin-bottom:var(--sp-4)}
+/* season */
+.state-bring{border-left:1px solid rgba(255,255,255,0.18); padding-left:clamp(20px,3vw,40px)}
+/* join */
+.join-x{background:var(--maroon-600); padding-block:clamp(72px,9vw,120px)}
+.join-x p{color:var(--maroon-100) !important}
+.form-card{background:#FFFFFF; color:var(--ink); border-radius:var(--r-module); padding:clamp(24px,3vw,36px); display:flex; flex-direction:column; gap:16px}
+.form-card p{color:var(--ink-soft) !important}
+.form-card a{color:var(--maroon-600) !important}
+.thanks h3{color:var(--maroon-600)}
+/* sponsors */
+.sponsors-band .logo-tile{border-color:rgba(255,255,255,0.2); color:#FFFFFF}
+.sponsors-band h2{color:#FFFFFF}
+footer.site{border-top:1px solid rgba(255,255,255,0.12)}
+@media (max-width:1100px){ .reels{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:640px){
+  .reels{grid-template-columns:1fr 1fr; gap:8px}
+  .reel-card p{display:none}
+  .social-x .collage{width:100%; opacity:0.45}
+  .state-bring{border-left:0; padding-left:0}
 }
-[hidden]{display:none !important}
-/* Laptop fit: no photo taller than ~60% of the screen */
-.media img{max-height:min(60vh,480px)}
-.hero .media img, .hero-visual .media img{max-height:min(58vh,460px)}
+
+
+/* Portrait video cards: reels on desktop, full-screen stack on phones */
+.vgrid{display:grid; gap:12px}
+.vgrid.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.vgrid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.vcard{position:relative; aspect-ratio:9/16; overflow:hidden; border-radius:20px; background:#000; color:#FFFFFF}
+.vcard > img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.v-shade{position:absolute; inset:0; background:linear-gradient(0deg, rgba(10,8,7,0.95) 0%, rgba(10,8,7,0.6) 32%, rgba(10,8,7,0) 58%, rgba(10,8,7,0) 82%, rgba(10,8,7,0.45) 100%)}
+.v-count{position:absolute; top:16px; left:16px; z-index:2; font-size:0.72rem; font-weight:800; letter-spacing:0.12em; color:rgba(255,255,255,0.85)}
+.vcard .icon-btn{position:absolute; top:6px; right:6px; z-index:3}
+.v-play{position:absolute; left:50%; top:42%; transform:translate(-50%,-50%); width:56px; height:56px; border-radius:999px; background:rgba(255,255,255,0.9); color:var(--charcoal); display:flex; align-items:center; justify-content:center; z-index:2}
+.v-play svg{width:22px; height:22px; margin-left:3px}
+.v-txt{position:absolute; left:0; right:0; bottom:0; z-index:2; padding:18px; display:flex; flex-direction:column; gap:6px}
+.v-txt h3{font-size:1.6rem; color:#FFFFFF}
+.v-txt p{font-size:0.88rem; line-height:1.45; color:rgba(255,255,255,0.88) !important}
+.vgrid.five .v-txt h3{font-size:1.45rem}
+.under-link{margin-top:var(--sp-4)}
+
+/* Socials: adapted from the broadcast version */
+.social-v{position:relative; overflow:hidden}
+.social-v.maroon{background:var(--maroon-700); color:#FFFFFF}
+.social-v.yellow{background:var(--yellow-500); color:var(--charcoal)}
+.social-v .collage{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); height:440px; clip-path:polygon(0 0, 100% 0, 100% 80%, 0 100%)}
+.social-v .collage img{width:100%; height:100%; object-fit:cover}
+.social-v .tagm{position:absolute; right:clamp(20px,5vw,80px); top:372px; z-index:2; font-size:clamp(1.4rem,2.6vw,2.1rem); padding:6px 18px 10px; transform:rotate(-4deg)}
+.social-v.maroon .tagm{background:var(--yellow-500); color:var(--charcoal)}
+.social-v.yellow .tagm{background:var(--charcoal); color:var(--yellow-500)}
+.social-v .wrap{padding-block:var(--sp-6) clamp(64px,8vw,96px); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--sp-5); align-items:end}
+.social-v h2{font-size:clamp(3rem,7vw,6rem); line-height:0.9}
+.social-v.maroon h2{color:#FFFFFF}
+.social-v.yellow h2{color:var(--charcoal)}
+.social-v.maroon p{color:var(--maroon-100) !important}
+.social-v.yellow p{color:var(--charcoal) !important; font-weight:500}
+.social-v.yellow .btn-primary{background:var(--charcoal); color:#FFFFFF}
+.social-v.yellow .btn-ghost.on-dark{border-color:var(--charcoal); color:var(--charcoal)}
+
+/* Phone-first */
+@media (max-width:1100px){
+  .vgrid.five{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .vgrid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .phases{grid-template-columns:repeat(4,minmax(0,1fr)); row-gap:0}
+  .phases::before{display:block}
+}
+@media (max-width:640px){
+  .hero-v{min-height:844px}
+  .hero-v .inner{padding-top:112px}
+  .hero-v h1{font-size:2.5rem}
+  .hero-v .cta-row .btn{width:100%}
+  .d-band{padding-block:56px}
+  .d-head{margin-bottom:var(--sp-4)}
+  /* full-screen reels: edge to edge, one per screen */
+  .vgrid.five, .vgrid.four{grid-template-columns:1fr; gap:2px; margin-inline:calc(-1 * clamp(20px,4vw,40px))}
+  .vcard{border-radius:0; aspect-ratio:auto; height:740px}
+  .v-txt{padding:24px 20px 32px}
+  .v-txt h3, .vgrid.five .v-txt h3{font-size:2.4rem}
+  .v-txt p{font-size:1rem}
+  .v-play{width:64px; height:64px}
+  .cta-row.spaced .btn{width:100%}
+  .social-v .collage{grid-template-columns:repeat(3,minmax(0,1fr)); height:300px}
+  .social-v .collage .c4, .social-v .collage .c5{display:none}
+  .social-v .tagm{top:250px; right:16px}
+  .social-v .wrap{grid-template-columns:1fr; padding-top:var(--sp-5)}
+  .social-v h2{font-size:3.2rem}
+  .social-v .cta-row .btn{width:100%}
+  .ph-name{font-size:0.95rem}
+  .ph-m{font-size:0.7rem}
+  .ph-here{font-size:0.6rem; letter-spacing:0.08em}
+  .ph{padding-right:6px}
+  .state-main h3{font-size:2.2rem}
+  .b-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .state .cta-row .btn{width:100%}
+  .join-x .form-card .btn{width:100%}
+}
+
+/* ---- Live-site additions ---- */
+.skip{position:absolute; left:-9999px; top:8px; z-index:100; background:var(--yellow-500); color:var(--charcoal); padding:10px 16px; font-weight:800}
+.skip:focus{left:8px}
+.mobile-menu[hidden]{display:none !important}
+.icon-btn[hidden]{display:none !important}
+.icon-btn .i-on{display:none}
+.icon-btn.on .i-on{display:block}
+.icon-btn.on .i-off{display:none}
+.hero-v video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.hero-v.has-video .reel{display:none}
+.vcard video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.vcard .yt{position:absolute; inset:0; overflow:hidden; pointer-events:none}
+.vcard .yt iframe{position:absolute; top:0; left:50%; height:100%; width:auto; aspect-ratio:16/9; transform:translateX(-50%); border:0}
+.vcard.has-video > img{opacity:0; transition:opacity .4s ease}
+.phases .ph{list-style:none}
+@media (min-width:641px){ .social-v .tagm{right:auto; left:clamp(20px,5vw,80px); top:399px} }
+.visually-hidden{position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
 
 </style>
 </head>
 <body>
-<div class="page framed">
-<header class="site">
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+<header class="site over">
   <div class="wrap nav-row">
-    <a class="brand" href="#top">
+    <a class="brand" href="index.html">
       <img src="images/lions-logo.png" alt="San Diego Lions logo">
       <span class="brand-word">SAN DIEGO <span class="lions">LIONS</span></span>
     </a>
@@ -250,207 +470,223 @@ footer.site .wrap{padding-block:var(--sp-7); display:flex; flex-wrap:wrap; gap:v
       <a href="contact.html">Contact</a>
     </nav>
     <div class="nav-actions">
-      <a class="btn btn-maroon btn-sm" href="mailto:SanDiegoLionsAFC@gmail.com">Join the Lions</a>
+      <a class="btn btn-maroon btn-sm" href="#join">Join the Lions</a>
       <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
         <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-        <svg class="icon-close" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true" style="display:none"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>
       </button>
     </div>
   </div>
-  <nav class="mobile-menu" id="mobile-menu" hidden aria-label="Site menu">
-      <a class="menu-link" href="schedule.html">Schedule</a>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Site menu" hidden>
+    <a class="menu-link" href="schedule.html">Schedule</a>
       <a class="menu-link" href="board.html">Board Members</a>
       <a class="menu-link" href="life-members.html">Life Members</a>
       <a class="menu-link" href="sponsors.html">Sponsors</a>
       <a class="menu-link" href="contact.html">Contact</a>
-      <a class="btn btn-maroon" href="mailto:SanDiegoLionsAFC@gmail.com">Join the Lions</a>
-    </nav>
+    <a class="btn btn-maroon" href="#join">Join the Lions</a>
+  </nav>
 </header>
 
-<main id="top">
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">Est. 1997 · San Diego, California</p>
-        <h1>Australian football,<br><span class="accent">built for everyone.</span></h1>
-        <div class="rule"></div>
-        <p class="lead">Like soccer if you could use your hands. Like rugby if there were no offsides. The San Diego Lions are a USAFL club with a spot on the field for first-timers and veterans alike — no experience necessary.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="mailto:SanDiegoLionsAFC@gmail.com">Join the Lions</a>
-          <a class="btn btn-ghost" href="#schedule">See the schedule</a>
-        </div>
+<main id="main">
+  <!-- Hero: set data-video to a landscape MP4 (e.g. images/hero.mp4) to replace the photo crossfade with video. -->
+  <section class="hero-v" id="hero" data-video="" data-poster="images/game-onfield.jpg">
+    <div class="reel" aria-hidden="true">
+      <img src="images/game-onfield.jpg" alt="">
+      <img src="images/walkout.jpg" alt="">
+      <img src="images/hero-team-nationals.jpg" alt="">
+    </div>
+    <div class="fade-tl"></div>
+    <div class="wrap inner">
+      <p class="eyebrow">AUSTRALIAN FOOTBALL</p>
+      <h1>The fastest game you’ve never <span class="accent">played.</span></h1>
+      <p class="lead">Kick, catch, run, tackle. No offside and no experience needed. We’ll teach you the rest.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#join">Reach out</a>
+        <a class="btn btn-ghost on-dark" href="#footy">What is footy?</a>
       </div>
-      <figure class="media tilt-r">
-        <img src="images/hero-team-nationals.jpg" alt="Lions players huddled on the sideline at USAFL Nationals">
-      </figure>
+    </div>
+    <div class="icons-ctrl">
+      <button class="icon-btn pause-btn" type="button" aria-label="Pause background" aria-pressed="false"><svg class="i-off" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg><svg class="i-on" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4 L20 12 L7 20 Z"></path></svg></button>
+      <button class="icon-btn sound-btn" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M17 9 l5 6 M22 9 l-5 6"></path></svg><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M16 9 a4 4 0 0 1 0 6"></path><path d="M18.5 6.5 a8 8 0 0 1 0 11"></path></svg></button>
     </div>
   </section>
 
-  <section class="stats module">
+  <section class="d-band" id="footy">
     <div class="wrap">
-      <div class="stat"><b>1997</b><span>Club Founded</span></div>
-      <div class="stat"><b>4x</b><span>USAFL Premierships</span></div>
-      <div class="stat"><b>100+</b><span>Active Players &amp; Supporters</span></div>
-      <div class="stat"><b>15</b><span>Life Members</span></div>
+      <div class="d-head">
+        <p class="eyebrow">What is footy?</p>
+        <h2>5 skills you need to know.</h2>
+      </div>
+      <div class="vgrid five" role="list" data-yt="u_SqfNNfhmM">
+        <!-- Skill clip: set data-start / data-end (seconds, or m:ss) to play that part of the AFL explainer. Leave empty to show the photo. -->
+        <article class="vcard" role="listitem" data-start="" data-end="">
+          <img src="images/game-onfield.jpg" alt="" loading="lazy">
+          <div class="v-shade"></div>
+          <span class="v-count">01 / 05</span>
+          <button class="icon-btn sound-btn" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M17 9 l5 6 M22 9 l-5 6"></path></svg><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M16 9 a4 4 0 0 1 0 6"></path><path d="M18.5 6.5 a8 8 0 0 1 0 11"></path></svg></button>
+          <div class="v-txt"><span class="lv-n">01</span><h3>Kick</h3><p>Drop punt it. Through the big posts is a goal: 6 points.</p></div>
+        </article>
+        <!-- Skill clip: set data-start / data-end (seconds, or m:ss) to play that part of the AFL explainer. Leave empty to show the photo. -->
+        <article class="vcard" role="listitem" data-start="" data-end="">
+          <img src="images/training-huddle.jpg" alt="" loading="lazy">
+          <div class="v-shade"></div>
+          <span class="v-count">02 / 05</span>
+          <button class="icon-btn sound-btn" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M17 9 l5 6 M22 9 l-5 6"></path></svg><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M16 9 a4 4 0 0 1 0 6"></path><path d="M18.5 6.5 a8 8 0 0 1 0 11"></path></svg></button>
+          <div class="v-txt"><span class="lv-n">02</span><h3>Handball</h3><p>Punch it off a flat hand. No throwing.</p></div>
+        </article>
+        <!-- Skill clip: set data-start / data-end (seconds, or m:ss) to play that part of the AFL explainer. Leave empty to show the photo. -->
+        <article class="vcard" role="listitem" data-start="" data-end="">
+          <img src="images/walkout.jpg" alt="" loading="lazy">
+          <div class="v-shade"></div>
+          <span class="v-count">03 / 05</span>
+          <button class="icon-btn sound-btn" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M17 9 l5 6 M22 9 l-5 6"></path></svg><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M16 9 a4 4 0 0 1 0 6"></path><path d="M18.5 6.5 a8 8 0 0 1 0 11"></path></svg></button>
+          <div class="v-txt"><span class="lv-n">03</span><h3>Mark</h3><p>Catch a kick that travels 15 metres: free kick.</p></div>
+        </article>
+        <!-- Skill clip: set data-start / data-end (seconds, or m:ss) to play that part of the AFL explainer. Leave empty to show the photo. -->
+        <article class="vcard" role="listitem" data-start="" data-end="">
+          <img src="images/team-lineup.jpg" alt="" loading="lazy">
+          <div class="v-shade"></div>
+          <span class="v-count">04 / 05</span>
+          <button class="icon-btn sound-btn" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M17 9 l5 6 M22 9 l-5 6"></path></svg><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M16 9 a4 4 0 0 1 0 6"></path><path d="M18.5 6.5 a8 8 0 0 1 0 11"></path></svg></button>
+          <div class="v-txt"><span class="lv-n">04</span><h3>Bounce</h3><p>Running with it? Bounce it every 15 metres.</p></div>
+        </article>
+        <!-- Skill clip: set data-start / data-end (seconds, or m:ss) to play that part of the AFL explainer. Leave empty to show the photo. -->
+        <article class="vcard" role="listitem" data-start="" data-end="">
+          <img src="images/hero-team-nationals.jpg" alt="" loading="lazy">
+          <div class="v-shade"></div>
+          <span class="v-count">05 / 05</span>
+          <button class="icon-btn sound-btn" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M17 9 l5 6 M22 9 l-5 6"></path></svg><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M16 9 a4 4 0 0 1 0 6"></path><path d="M18.5 6.5 a8 8 0 0 1 0 11"></path></svg></button>
+          <div class="v-txt"><span class="lv-n">05</span><h3>Tackle</h3><p>Wrap them up between the shoulders and knees.</p></div>
+        </article>
+      </div>
+      <div class="under-link"><a class="link-cta" href="https://youtu.be/u_SqfNNfhmM">Watch the full explainer →</a></div>
     </div>
   </section>
 
-  <section class="band" id="about">
+  <section class="d-band" id="play" style="padding-top: 0">
     <div class="wrap">
-      <div class="footy-top">
-        <div class="band-head">
-          <p class="eyebrow">What is footy?</p>
-          <h2>Fast, physical, and genuinely fun.</h2>
-        </div>
-        
+      <div class="d-head">
+        <p class="eyebrow">How we play</p>
+        <h2>We’re not pros. We play for fun.</h2>
+        <p class="lead">Four types of game play. Start at Scratchys and see how far you want to take it.</p>
       </div>
-      <div class="explain-grid cards-charcoal">
-        <div class="explain-card">
-          <h3>No sideline to hide on</h3>
-          <p>Australian Football, or “footy,” is fast-paced and physical. There's no offside and a role for every build and skill set — kick, mark, handball, tackle.</p>
-        </div>
-        <div class="explain-card">
-          <h3>Zero experience required</h3>
-          <p>We'll teach you the rules and the skills from scratch. When training returns in March/April, come to a Tuesday or Thursday session and we'll get you kicking a footy within the hour.</p>
-        </div>
-        <div class="explain-card">
-          <h3>A club, not just a team</h3>
-          <p>The Lions have sent multiple players to the U.S.A. Revolution, the Men's National Team, over the past 15 years — and we throw one of the best socials in San Diego club sport.</p>
-        </div>
+      <div class="vgrid four" role="list">
+        <!-- Reel: set data-video to a portrait (9:16) MP4, e.g. images/reels/scratchys.mp4. Leave empty to show the photo. -->
+        <article class="vcard" role="listitem" data-video="">
+          <img src="images/training-huddle.jpg" alt="Lions players huddled at training" loading="lazy">
+          <div class="v-shade"></div>
+          <span class="v-count">01 / 04</span>
+          <button class="icon-btn sound-btn" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M17 9 l5 6 M22 9 l-5 6"></path></svg><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M16 9 a4 4 0 0 1 0 6"></path><path d="M18.5 6.5 a8 8 0 0 1 0 11"></path></svg></button>
+          <div class="v-txt"><span class="lv-n">01</span><h3>Scratchys</h3><p>Also known as scrimmages in America. During Tuesday and Thursday trainings we split into two teams and play.</p></div>
+        </article>
+        <!-- Reel: set data-video to a portrait (9:16) MP4, e.g. images/reels/metro-league.mp4. Leave empty to show the photo. -->
+        <article class="vcard" role="listitem" data-video="">
+          <img src="images/game-onfield.jpg" alt="Lions players contesting the ball in a game" loading="lazy">
+          <div class="v-shade"></div>
+          <span class="v-count">02 / 04</span>
+          <button class="icon-btn sound-btn" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M17 9 l5 6 M22 9 l-5 6"></path></svg><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M16 9 a4 4 0 0 1 0 6"></path><path d="M18.5 6.5 a8 8 0 0 1 0 11"></path></svg></button>
+          <div class="v-txt"><span class="lv-n">02</span><h3>Metro League</h3><p>Jaguars vs Tigers. The Lions split up and play an intra-club season for bragging rights.</p></div>
+        </article>
+        <!-- Reel: set data-video to a portrait (9:16) MP4, e.g. images/reels/tournaments.mp4. Leave empty to show the photo. -->
+        <article class="vcard" role="listitem" data-video="">
+          <img src="images/walkout.jpg" alt="Lions team walking out onto the field" loading="lazy">
+          <div class="v-shade"></div>
+          <span class="v-count">03 / 04</span>
+          <button class="icon-btn sound-btn" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M17 9 l5 6 M22 9 l-5 6"></path></svg><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M16 9 a4 4 0 0 1 0 6"></path><path d="M18.5 6.5 a8 8 0 0 1 0 11"></path></svg></button>
+          <div class="v-txt"><span class="lv-n">03</span><h3>Tournaments</h3><p>Road trips around the West: SoCal Cup vs OC and LA, Sun &amp; Surf Cup vs AZ, and Western Regionals.</p></div>
+        </article>
+        <!-- Reel: set data-video to a portrait (9:16) MP4, e.g. images/reels/nationals.mp4. Leave empty to show the photo. -->
+        <article class="vcard" role="listitem" data-video="">
+          <img src="images/hero-team-nationals.jpg" alt="Lions huddled on the sideline at USAFL Nationals" loading="lazy">
+          <div class="v-shade"></div>
+          <span class="v-count">04 / 04</span>
+          <button class="icon-btn sound-btn" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M17 9 l5 6 M22 9 l-5 6"></path></svg><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M16 9 a4 4 0 0 1 0 6"></path><path d="M18.5 6.5 a8 8 0 0 1 0 11"></path></svg></button>
+          <div class="v-txt"><span class="lv-n">04</span><h3>Nationals</h3><p>The biggest tournament of the year, bringing together 50+ teams from around the US and Canada.</p></div>
+        </article>
       </div>
-      <a class="link-cta section-cta" href="#schedule">See the training schedule →</a>
+      <div class="cta-row spaced">
+        <a class="btn btn-primary" href="schedule.html">See the full schedule</a>
+        <a class="btn btn-ghost on-dark" href="#join">Reach out</a>
+      </div>
     </div>
   </section>
 
-  <section class="social-band module module-pad on-dark" id="social">
-    <div class="wrap split">
-      <div>
-        <span class="badge marker">Est. good times, ’97</span>
-        <p class="eyebrow eyebrow-light">Off the field</p>
-        <h2>We’re a social club too.</h2>
-        <div class="rule"></div>
-        <p>Sport's not the only reason people stick around. The Lions run one of the best social calendars in San Diego club sport — Australia Day, Pie Day, the Crawfish Boil, the Flip Flop Formal, and AFL Grand Final Night, to name a few.</p>
-        <p>Come for the footy. Stay for everything else.</p>
-        <a class="btn btn-ghost on-dark section-cta" href="mailto:SanDiegoLionsAFC@gmail.com">Get in on the next one</a>
-      </div>
-      <figure class="media">
-        <img src="images/social-event.jpg" alt="Lions team and family at a club social event">
-      </figure>
-    </div>
-  </section>
-
-  <section class="band" id="schedule">
+  <section class="social-v maroon" aria-labelledby="socials-h">
+    <div class="collage" aria-label="Photos from Lions socials" role="img"><img class="c1" src="images/social-costume.jpg" alt="" loading="lazy"><img class="c2" src="images/social-cheers.jpg" alt="" loading="lazy"><img class="c3" src="images/social-event.jpg" alt="" loading="lazy"><img class="c4" src="images/lions-group.jpg" alt="" loading="lazy"><img class="c5" src="images/team-lineup.jpg" alt="" loading="lazy"></div>
+    <span class="tagm marker">Est. good times, ’97</span>
     <div class="wrap">
-      <div class="band-head">
-        <p class="eyebrow">Training &amp; Games</p>
-        <h2>Find us on the pitch.</h2>
-      </div>
-      <div class="pitch-split">
+      <h2 id="socials-h">Then there’s the socials.</h2>
       <div>
-      <div class="pitch-stack">
-        <!-- TRAINING: when the season starts, delete the word hidden from the in-season card below and add hidden to the Off-season card underneath it. -->
-        <div class="schedule-card" hidden>
-          <p class="card-label">Training</p>
-          <div class="schedule-items">
-            <div class="schedule-item"><b>Days</b><span>Tuesdays &amp; Thursdays</span></div>
-            <div class="schedule-item"><b>Time</b><span>5:30 – 7:30 PM</span></div>
-            <div class="schedule-item"><b>Where</b><span>Nobel Athletic Area</span></div>
+        <p>Half the reason people stay. Australia Day, Pie Day, the Crawfish Boil, the Flip Flop Formal and Grand Final Night.</p>
+        <div class="cta-row" style="margin-top: 24px">
+          <a class="btn btn-primary" href="schedule.html">See upcoming socials</a>
+          <a class="btn btn-ghost on-dark" href="https://www.instagram.com/sandiegolions/" rel="noopener">See more on IG</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Where we're at: updates itself by date. Preview a phase with ?season=off, pre, season or nationals. Edit the copy in js/home.js. -->
+  <section class="d-band" id="season">
+    <div class="wrap">
+      <div class="d-head"><p class="eyebrow">Where we’re at</p><h2 data-season="headline">We’re in the off-season.</h2></div>
+      <ol class="phases" aria-label="The Lions year">
+        <li class="ph now" data-phase="0"><span class="dot" aria-hidden="true"></span><span class="ph-name">Off-season</span><span class="ph-m">Nov – Feb</span></li>
+        <li class="ph" data-phase="1"><span class="dot" aria-hidden="true"></span><span class="ph-name">Pre-season</span><span class="ph-m">March</span></li>
+        <li class="ph" data-phase="2"><span class="dot" aria-hidden="true"></span><span class="ph-name">Season</span><span class="ph-m">Apr – Sep</span></li>
+        <li class="ph" data-phase="3"><span class="dot" aria-hidden="true"></span><span class="ph-name">Nationals</span><span class="ph-m">October</span></li>
+      </ol>
+      <div class="state">
+        <div class="state-main">
+          <p data-season="body">No training until pre-season, but the socials keep going. Reach out now and we’ll let you know when the boots go back on.</p>
+          <div class="facts">
+            <div><b>When</b><span data-season="when">Nov – Feb</span></div>
+            <div><b>Where</b><span data-season="where">Stay home. We’ll be back.</span></div>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#join">Reach out</a>
+            <a class="link-cta" href="schedule.html">Full calendar →</a>
           </div>
         </div>
-        <div class="schedule-card">
-          <p class="card-label">Training</p>
-          <h3 class="matchup">Off-season</h3>
-          <p>Training starts back up in March/April: Tuesdays &amp; Thursdays, 5:30 – 7:30 PM at Nobel Athletic Area. Email us and we'll let you know when we're back.</p>
+        <div class="state-bring">
+          <p class="bring-title" style="color: #f7bc3c" data-season="bring">When we’re back, bring</p>
+          <div class="b-list"><div class="b-item"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 22 L4 14 L12 14 L16 18 L28 20 Q31 21 30 24 L4 24 Z"></path><path d="M8 24 v3 M14 24 v3 M20 24 v3 M26 24 v3"></path></svg><span><b>Boots</b>Soccer cleats are fine</span></div><div class="b-item"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M13 4 h8 v4 l2 3 v18 a2 2 0 0 1 -2 2 h-8 a2 2 0 0 1 -2 -2 V11 l2 -3 Z"></path><path d="M11 17 h12"></path></svg><span><b>Water</b>It’s a lot of running</span></div><div class="b-item"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M11 5 L5 9 L8 14 L10 13 V29 H24 V13 L26 14 L29 9 L23 5 Q17 9 11 5 Z"></path></svg><span><b>Running gear</b>Shorts and a shirt you can sweat in</span></div><div class="b-item"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="12" cy="11" r="4"></circle><circle cx="23" cy="11" r="4"></circle><path d="M4 28 c0-6 4-9 8-9 s8 3 8 9 M15 28 c0-6 4-9 8-9 s8 3 8 9"></path></svg><span><b>A mate</b>Optional, but more fun</span></div></div>
         </div>
-        <!-- NEXT GAME: when a game is scheduled, fill in the details below, delete the word hidden from this card, and add hidden to the Off-season card underneath. -->
-          <div class="game-card" hidden>
-            <p class="card-label">Next game</p>
-            <h3 class="matchup">Lions <span class="vs">vs</span> [OPPONENT]</h3>
-            <div class="schedule-items">
-              <div class="schedule-item"><b>Date</b><span>[DATE]</span></div>
-              <div class="schedule-item"><b>First bounce</b><span>[TIME]</span></div>
-              <div class="schedule-item"><b>Where</b><span>[VENUE]</span></div>
-            </div>
-          </div>
-        
-        
-          <div class="game-card">
-            <p class="card-label">Next game</p>
-            <h3 class="matchup">Off-season</h3>
-            <p>The season runs April to mid-October. New fixtures go on the calendar as soon as they're confirmed.</p>
-          </div>
-        
-      </div>
-      <a class="btn btn-primary section-cta" href="schedule.html">Full calendar</a>
-      </div>
-      <figure class="media">
-        <img src="images/training-huddle.jpg" alt="Lions team huddle in maroon kit">
-      </figure>
       </div>
     </div>
   </section>
 
-  <section class="band legacy" id="legacy">
-    <div class="wrap split">
+  <section class="join-x on-dark" id="join">
+    <div class="wrap join-grid">
       <div>
-        <img class="crest" src="images/lions-crest.png" alt="San Diego Lions club crest">
-        <p class="eyebrow">30 years of Lions footy</p>
-        <h2>Nobody gets here alone.</h2>
+        <p class="eyebrow eyebrow-light">Heard enough?</p>
+        <h2 class="join-h">Reach out.</h2>
         <div class="rule"></div>
-        <p>As the Lions celebrate 30 years, we know we wouldn't be anywhere without the people behind the scenes — our board — and the people who make our history rich — our life members.</p>
+        <p>Tell us a bit about you and a real person from the club gets back to you with the next session, a map pin and who’ll meet you at the gate.</p>
       </div>
-      <div class="legacy-cards">
-        <a class="legacy-card" href="board.html">
-          <span class="card-label">Behind the scenes</span>
-          <h3>Meet the Board</h3>
-          <p>The eight volunteers who keep the club running, on the field and off it.</p>
-          <span class="link-cta">Meet the board →</span>
-        </a>
-        <a class="legacy-card" href="life-members.html">
-          <span class="card-label">Our history</span>
-          <h3>Life Members</h3>
-          <p>The 15 Lions whose years of service shaped the club we are today.</p>
-          <span class="link-cta">See the life members →</span>
-        </a>
+      <div class="form-card">
+        <form class="form-card" style="padding: 0" name="reach-out" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" aria-label="Reach out to the Lions">
+          <input type="hidden" name="form-name" value="reach-out">
+          <p class="visually-hidden"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <label class="field" for="f-name">Name<input id="f-name" name="name" type="text" autocomplete="name" required></label>
+          <label class="field" for="f-contact">Email or phone<input id="f-contact" name="contact" type="text" autocomplete="email" required></label>
+          <label class="field" for="f-sport">What do you play now?<select id="f-sport" name="plays-now"><option>Gym / CrossFit / F45</option><option>Running</option><option>Soccer or rugby</option><option>Basketball or ultimate</option><option>Something else</option><option>Nothing yet</option></select></label>
+          <button class="btn btn-primary" type="submit">Reach out</button>
+          <p class="form-note">Questions first? <a href="contact.html">Contact us</a>.</p>
+        </form>
       </div>
     </div>
   </section>
 
-  <section class="community module module-pad on-dark" id="community">
-    <div class="wrap split">
-      <figure class="media tilt-r">
-        <img src="images/community-bbbs-clinic.jpg" alt="Lions x Big Brothers Big Sisters youth clinic">
-      </figure>
-      <div>
-        <span class="marker">We care about our community</span>
-        <p>The Lions have partnered with San Diego Big Brothers Big Sisters to bring Australian football to local youth aged 8–15, teaching fundamentals, teamwork, and the simple fact that sport is more fun when everyone gets a game.</p>
-        <p>It's how we build the next generation of players — and one of our favorite days on the calendar.</p>
-        <a class="btn btn-ghost on-dark section-cta" href="mailto:SanDiegoLionsAFC@gmail.com">Get involved</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="band sponsor-strip" id="sponsors">
+  <section class="band sponsors-band" id="sponsors">
     <div class="wrap">
-      <div class="band-head">
-        <p class="eyebrow">Our partners</p>
-        <h2>Thanks to all our sponsors.</h2>
-        <div class="rule"></div>
-      </div>
-      <div class="logo-grid">
-        <div class="logo-tile"><span class="nm">MVA Design &amp; Supply</span></div>
-        <div class="logo-tile"><span class="nm">Fast Times</span></div>
-        <div class="logo-tile"><span class="nm">Sun Bum</span></div>
-        <div class="logo-tile"><span class="nm">Podium Nutrition</span></div>
-        <div class="logo-tile"><span class="nm">Destination Concepts</span></div>
-        <div class="logo-tile"><span class="nm">Blenders Eyewear</span></div>
-      </div>
-      <div class="center-cta"><a class="link-cta" href="sponsors.html">Become a sponsor →</a></div>
+      <div class="sp-head"><div><p class="eyebrow">Our partners</p><h2>Thanks to our sponsors.</h2></div><div class="cta-row"><a class="link-cta" href="sponsors.html">See our sponsors →</a><a class="link-cta" href="sponsors.html">Become a sponsor →</a></div></div>
+      <div class="logo-row"><div class="logo-tile">MVA Design &amp; Supply</div><div class="logo-tile">Fast Times</div><div class="logo-tile">Sun Bum</div><div class="logo-tile">Podium Nutrition</div><div class="logo-tile">Destination Concepts</div><div class="logo-tile">Blenders Eyewear</div></div>
     </div>
   </section>
 </main>
 
-<footer class="site" id="contact">
+<footer class="site">
   <div class="wrap">
     <div class="foot-brand">
       <img src="images/lions-logo.png" alt="San Diego Lions logo">
@@ -462,6 +698,7 @@ footer.site .wrap{padding-block:var(--sp-7); display:flex; flex-wrap:wrap; gap:v
       <a href="life-members.html">Life Members</a>
       <a href="sponsors.html">Sponsors</a>
       <a href="contact.html">Contact</a>
+      <a href="https://www.instagram.com/sandiegolions/" rel="noopener">Instagram</a>
       <a href="mailto:SanDiegoLionsAFC@gmail.com">SanDiegoLionsAFC@gmail.com</a>
     </nav>
     <p class="foot-meta">© San Diego Lions Australian Football Club · A 501(c)3 nonprofit</p>
@@ -469,5 +706,6 @@ footer.site .wrap{padding-block:var(--sp-7); display:flex; flex-wrap:wrap; gap:v
 </footer>
 </div>
 <script src="js/site.js" defer></script>
+<script src="js/home.js" defer></script>
 </body>
 </html>
